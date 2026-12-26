@@ -110,9 +110,8 @@ ul,ol{list-style:none}
 .btn-gold{background:linear-gradient(135deg,#dcc089 0%,#a9824a 100%);color:#122540;box-shadow:0 10px 24px rgba(169,130,74,.30)}
 
 /* ---------- stats / quicknav ---------- */
-/* 모바일: 우하단 투명 로봇 FAB(right 13px · 폭 92.2px)이 첫 화면 글씨를 가리지 않도록
-   통계 카드를 FAB 왼쪽 열에만 놓는다 (FAB 왼쪽과 18px 여유) */
-.stats{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px;margin-right:106px}
+/* 모바일: 2×2 균형 그리드 (좌우 대칭) */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .stat{background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:13px 10px 12px;text-align:center}
 .stat strong{display:block;font-size:clamp(24px,7vw,32px);font-weight:900;color:var(--navy);letter-spacing:-.03em;line-height:1.15}
 .stat strong small{font-size:.5em;font-weight:800;margin-left:1px}
