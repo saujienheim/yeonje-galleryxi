@@ -483,7 +483,17 @@
   var currentStep = 1;
   var lastCopyStr = "";
   var submitting = false;
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/sh1986@naver.com";
+  var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxXF45UwLKEu2JVNYAV2Vr6JNs03-Gc9fUnToeXdFcqLhoK1bHoYCBz2FnEbFyHH9WBhg/exec";
+  /* UTM 유입경로 자동 저장·읽기 (서브페이지 이동 후 예약해도 sessionStorage로 보존) */
+  var utmParams = {};
+  try {
+    var sp = new URLSearchParams(window.location.search);
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+      var v = sp.get(k);
+      if (v) { sessionStorage.setItem("eroun_" + k, v); utmParams[k] = v; }
+      else { var sv = sessionStorage.getItem("eroun_" + k); if (sv) utmParams[k] = sv; }
+    });
+  } catch (e) {}
   var FORM_SUBJECT = "[연제갤러리자이] 새 방문예약 접수";
   var COMPLEX_NAME = "연제갤러리자이";
   /* 예약 폼(네이버폼 등) 주소 자리변수 — 비어 있으면 '예약 페이지에서 최종 접수하기' 버튼을 숨깁니다.
@@ -795,9 +805,10 @@
       "방문 희망시간": data.time,
       "예약자 성함": data.name,
       "연락처": data.phone,
-      "_subject": FORM_SUBJECT,
-      "_template": "table",
-      "_captcha": "false",
+      "utm_source": utmParams.utm_source || "직접/미지정",
+      "utm_medium": utmParams.utm_medium || "",
+      "utm_campaign": utmParams.utm_campaign || "",
+      "page_url": window.location.href,
       "_honey": honeyInput ? honeyInput.value : ""
     };
   }
@@ -845,7 +856,7 @@
     try {
       fetch(FORM_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8", "Accept": "application/json" },
         body: JSON.stringify(payload),
         signal: ctrl ? ctrl.signal : undefined
       }).then(function (res) {
